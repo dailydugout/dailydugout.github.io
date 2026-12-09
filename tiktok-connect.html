@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Dugout — Connect TikTok</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#111}
+header{border-bottom:4px solid #FFD400;margin-bottom:24px;padding-bottom:12px}h1{margin:0}
+input{width:100%;font-size:16px;padding:10px;box-sizing:border-box;font-family:monospace}
+button{margin-top:12px;padding:12px 20px;font-size:16px;background:#111;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:bold}
+</style></head>
+<body><header><h1>Daily Dugout</h1></header>
+<h2>Connect the Daily Dugout TikTok account</h2>
+<p>This lets the Daily Dugout Uploader send our daily football videos to our own TikTok inbox as drafts. Nothing is posted without us approving it in the TikTok app.</p>
+<label for="k"><strong>Client key</strong> (from the TikTok developer portal)</label>
+<input id="k" placeholder="e.g. sbaw..." autocomplete="off">
+<button onclick="go()">Continue with TikTok</button>
+<script>
+function go(){
+  var k=document.getElementById('k').value.trim(); if(!k){alert('Paste the client key first');return;}
+  var u='https://www.tiktok.com/v2/auth/authorize/?'+new URLSearchParams({
+    client_key:k, scope:'user.info.basic,video.upload', response_type:'code',
+    redirect_uri:'https://dailydugout.github.io/tiktok-callback.html', state:'dailydugout'});
+  location.href=u;
+}
+</script>
+</body></html>
