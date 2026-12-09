@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Dugout — TikTok connected</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#111}
+header{border-bottom:4px solid #FFD400;margin-bottom:24px;padding-bottom:12px}h1{margin:0}
+textarea{width:100%;height:110px;font-family:monospace;font-size:14px;padding:10px;box-sizing:border-box}
+button{margin-top:10px;padding:10px 18px;font-size:16px;background:#FFD400;border:0;border-radius:6px;cursor:pointer;font-weight:bold}
+.err{color:#b00020}
+</style></head>
+<body><header><h1>Daily Dugout</h1></header>
+<div id="ok" hidden>
+<h2>TikTok login worked</h2>
+<p>Copy this code and paste it into the <strong>Connect TikTok</strong> step on GitHub within the next few minutes. It expires quickly and only works once.</p>
+<textarea id="code" readonly></textarea><br>
+<button onclick="navigator.clipboard.writeText(document.getElementById('code').value);this.textContent='Copied!'">Copy code</button>
+</div>
+<div id="bad" hidden><h2 class="err">No login code found</h2><p id="msg"></p></div>
+<script>
+var p=new URLSearchParams(location.search);var c=p.get('code');
+if(c){document.getElementById('code').value=c;document.getElementById('ok').hidden=false;}
+else{document.getElementById('bad').hidden=false;document.getElementById('msg').textContent=(p.get('error_description')||p.get('error')||'Start the TikTok login again.');}
+</script>
+</body></html>
